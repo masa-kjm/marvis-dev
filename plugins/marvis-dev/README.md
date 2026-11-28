@@ -26,6 +26,12 @@ The map uses short selection conditions to help readers choose the next source. 
 | [`mvs-review-change`](skills/mvs-review-change/SKILL.md) | Review changes against requirements and test results. |
 | [`mvs-execute-work-unit`](skills/mvs-execute-work-unit/SKILL.md) | Implement and verify one Work Unit. |
 
+**Skill Boundaries:**
+
+- Each skill has a clearly defined set of responsibilities, along with specified required inputs and expected outputs.
+- The responsibilities of an individual skill remain the same, regardless of whether it is invoked directly by a human or triggered by an orchestrator-type skill.
+- Skills establish a contract—defining their purpose, constraints, and deliverables—while leaving the specific methods for investigation and execution to the agent’s discretion.
+
 ## Workflow
 
 These diagrams show how agents can use the skills and their output. Subgraphs mark phases. Rounded nodes refer to other phases. Cylinders show stored repository content. Diamonds show decisions. Rectangles show callers, skills, and actions. Arrows show information transfer or the next action, as stated by their labels. An arrow does not start a skill automatically.
@@ -118,3 +124,11 @@ flowchart TD
 ```
 
 - The executor may perform or delegate implementation, verification, and review. Review uses `mvs-review-change` in either case.
+- Review
+  - The Caller defines the purpose, scope, and necessary context for the review.
+  - The Reviewer determines the review perspectives and investigative methods based on the purpose and associated risks.
+  - The Reviewer provides findings (supported by evidence), residual risks, and an assessment. They do not make the final determination regarding the completion of the work.
+- Orchestration and Completion
+  - Each Orchestrator determines whether the scope under their oversight is complete, based on established completion criteria and supporting verification evidence.
+  - The completion of a "Work Unit" does not imply the completion of the entire "Task."
+  - An assessment at the "Task" level is not merely an aggregation of "Work Unit" reviews; rather, it is a new, integrated assessment derived by evaluating the work against the original requirements and the task-level completion criteria.
