@@ -21,10 +21,13 @@ The map uses short selection conditions to help readers choose the next source. 
 | Skill | Purpose |
 | --- | --- |
 | [`mvs-map-codebase`](skills/mvs-map-codebase/SKILL.md) | Maintain a codebase map in `.marvis/codebase/`. |
+| [`mvs-investigate-codebase`](skills/mvs-investigate-codebase/SKILL.md) | Answer a repository question with evidence that others can verify and reuse. |
 | [`mvs-define-spec`](skills/mvs-define-spec/SKILL.md) | Define or revise a specification when requested. |
 | [`mvs-manage-work-plan`](skills/mvs-manage-work-plan/SKILL.md) | Create and update a work plan with goals, limits, tasks, and completion criteria. |
 | [`mvs-review-change`](skills/mvs-review-change/SKILL.md) | Review changes against requirements and test results. |
 | [`mvs-execute-work-unit`](skills/mvs-execute-work-unit/SKILL.md) | Implement and verify one Work Unit. |
+
+Use `mvs-investigate-codebase` as an optional step when findings need to support a later decision or be shared with another task. Keep routine checks in the current task. The caller can use a separate context for the investigation.
 
 **Skill Boundaries:**
 

@@ -39,6 +39,8 @@ These categories are discovery guidance, not a mandatory schema.
 
 Record information when it materially reduces future repository investigation, especially when the information is distributed across multiple primary sources or not obvious from repository structure alone.
 
+When you receive investigation feedback, check the existing map and primary sources, then apply this criterion to decide whether to update the map.
+
 ## Outputs
 
 Maintain the Codebase Map under `.marvis/codebase/`.
