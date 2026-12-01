@@ -23,6 +23,8 @@ Understand:
 - The change scope or diff
 - Verification results and known uncertainties
 
+Use the caller's instructions, applicable repository instructions, and Codebase Map, when available, to find repository-specific review skills and documents that apply to the change. Apply the relevant guidance in the same review.
+
 Inspect source material and gather additional context when the handoff is incomplete or a finding needs verification. Do not rely on the implementer's assessment as proof that the change is correct.
 
 ## Review Perspectives
@@ -46,5 +48,5 @@ Inspect source material and gather additional context when the handoff is incomp
 Report:
 
 - Findings with severity, location, evidence, and impact
-- Unverified assumptions and remaining risks
+- Unverified assumptions and remaining risks, including any required review guidance you could not access
 - An overall assessment against the completion criteria
