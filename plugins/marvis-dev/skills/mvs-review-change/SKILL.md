@@ -39,6 +39,7 @@ Inspect source material and gather additional context when the handoff is incomp
 - Support each finding with a location and concrete evidence. Explain which requirement or behavior is affected.
 - Distinguish confirmed issues from potential risks.
 - Do not assume the implementation is correct merely because tests pass.
+- Evaluate the change at the scope defined by the caller. When reviewing an integrated result, assess interactions between changes, overall requirement coverage, and system-level regressions rather than merely aggregating individual change assessments.
 
 ## Output
 
