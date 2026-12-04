@@ -17,6 +17,7 @@ Do not update the map as part of this skill. If the map is unusable or an entry 
 
 - Decide separately whether to delegate implementation and review before starting work.
 - Keep small or tightly coupled implementation with this executor when delegation overhead outweighs the benefit.
+- You can use [mvs-implement](../mvs-implement/SKILL.md) for implementation and initial verification. Apply it in this context or ask the implementation delegate to use it.
 - Provide each executor with the relevant task definition, constraints, context references, and completion criteria.
 - Allow executors to investigate additional context as needed.
 - Collect implementation results, verification evidence, and unresolved issues.

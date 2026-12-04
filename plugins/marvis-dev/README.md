@@ -1,7 +1,5 @@
 # marvis-dev
 
-Read the linked skill files for their full instructions.
-
 ## Purpose
 
 The `marvis-dev` plugin contains reusable skills for development work.
@@ -10,22 +8,36 @@ The `marvis-dev` plugin contains reusable skills for development work.
 - Keep settings for each tool in separate manifests and marketplace files.
 - Use a layout that can adapt as agent tools change.
 
-The other `mvs-*` skills use `.marvis/codebase/README.md` as an entry point when they need repository context. They open relevant topics as needed and check important findings against primary sources. If the map is unavailable, they inspect primary sources directly. They report concrete map problems in their handoffs without changing the map.
-
-The map uses short selection conditions to help readers choose the next source. It can point to feature and module entry points, verification procedures, and repository-specific tools when those pointers reduce search.
-
 ## Components
 
 ### Skills
 
-| Skill | Purpose |
-| --- | --- |
-| [`mvs-map-codebase`](skills/mvs-map-codebase/SKILL.md) | Maintain a codebase map in `.marvis/codebase/`. |
-| [`mvs-investigate-codebase`](skills/mvs-investigate-codebase/SKILL.md) | Answer a repository question with evidence that others can verify and reuse. |
-| [`mvs-define-spec`](skills/mvs-define-spec/SKILL.md) | Define or revise a specification when requested. |
-| [`mvs-manage-work-plan`](skills/mvs-manage-work-plan/SKILL.md) | Create and update a work plan with goals, limits, tasks, and completion criteria. |
-| [`mvs-review-change`](skills/mvs-review-change/SKILL.md) | Review changes against requirements and test results. |
-| [`mvs-execute-work-unit`](skills/mvs-execute-work-unit/SKILL.md) | Implement and verify one Work Unit. |
+Read the linked skill files for their full instructions.
+
+**[`mvs-map-codebase`](skills/mvs-map-codebase/SKILL.md):**
+- Maintain a codebase map in `.marvis/codebase/`.
+
+**[`mvs-investigate-codebase`](skills/mvs-investigate-codebase/SKILL.md):**
+- Answer a repository question with evidence that others can verify and reuse.
+
+**[`mvs-define-spec`](skills/mvs-define-spec/SKILL.md):**
+- Define or revise a specification when requested.
+
+**[`mvs-manage-work-plan`](skills/mvs-manage-work-plan/SKILL.md):**
+- Create and update a work plan with goals, limits, tasks, and completion criteria.
+
+**[`mvs-implement`](skills/mvs-implement/SKILL.md):**
+- Use the codebase map when available to implement and verify a standalone code change or an assignment from a Work Unit executor.
+
+**[`mvs-execute-work-unit`](skills/mvs-execute-work-unit/SKILL.md):**
+- Implement and verify one Work Unit.
+
+**[`mvs-review-change`](skills/mvs-review-change/SKILL.md):**
+- Review changes against requirements and test results.
+
+The other `mvs-*` skills use `.marvis/codebase/README.md` as an entry point when they need repository context. They open relevant topics as needed and check important findings against primary sources. If the map is unavailable, they inspect primary sources directly. They report concrete map problems in their handoffs without changing the map.
+
+The map uses short selection conditions to help readers choose the next source. It can point to feature and module entry points, verification procedures, and repository-specific tools when those pointers reduce search.
 
 Use `mvs-investigate-codebase` as an optional step when findings need to support a later decision or be shared with another task. Keep routine checks in the current task. The caller can use a separate context for the investigation.
 
@@ -126,7 +138,7 @@ flowchart TD
   Report -->|Work Unit results| Caller
 ```
 
-- The executor may perform or delegate implementation, verification, and review. Review uses `mvs-review-change` in either case.
+- The executor can use `mvs-implement` for implementation and initial verification, either directly or through a delegate. Review uses `mvs-review-change` whether the executor performs or delegates it.
 - Review
   - The Caller defines the purpose, scope, and necessary context for the review.
   - The Reviewer determines the review perspectives and investigative methods based on the purpose and associated risks.
