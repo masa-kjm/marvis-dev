@@ -12,40 +12,40 @@ The `marvis-dev` plugin contains reusable skills for development work.
 
 ### Skills
 
-Read the linked skill files for their full instructions.
+#### Individual Skills
 
 **[`mvs-map-codebase`](skills/mvs-map-codebase/SKILL.md):**
-- Maintain a codebase map in `.marvis/codebase/`.
+- A "Discovery Index" is created and updated for repository-specific knowledge.
+- This reduces the amount of searching and reading that agents must perform to locate relevant context.
+- The responsibility for determining the appropriate context and verifying the information used for decision-making still rests with the consumer.
 
 **[`mvs-investigate-codebase`](skills/mvs-investigate-codebase/SKILL.md):**
-- Answer a repository question with evidence that others can verify and reuse.
+- Answer questions about the repository by providing evidence that others can verify and reuse, while referring to the codebase map.
+- If, during the course of the investigation, Identify a need to update the codebase map (for instance, to make it easier to locate reliable repository information for future work) I will report it.
 
 **[`mvs-define-spec`](skills/mvs-define-spec/SKILL.md):**
-- Define or revise a specification when requested.
+- Help clarify user intent, evaluate requirements and design decisions against the repository, and define specifications suitable for subsequent planning and verification.
 
 **[`mvs-manage-work-plan`](skills/mvs-manage-work-plan/SKILL.md):**
-- Create and update a work plan with goals, limits, tasks, and completion criteria.
+- Create and revise and verify a work plan with goals, limits, tasks, and completion criteria.
 
 **[`mvs-implement`](skills/mvs-implement/SKILL.md):**
-- Use the codebase map when available to implement and verify a standalone code change or an assignment from a Work Unit executor.
-
-**[`mvs-execute-work-unit`](skills/mvs-execute-work-unit/SKILL.md):**
-- Implement and verify one Work Unit.
+- Use the codebase map when available to implement and verify a standalone code change or an assignment.
 
 **[`mvs-review-change`](skills/mvs-review-change/SKILL.md):**
-- Review changes against requirements and test results.
+- Review changes against its requirements, constraints and verification results.
 
-The other `mvs-*` skills use `.marvis/codebase/README.md` as an entry point when they need repository context. They open relevant topics as needed and check important findings against primary sources. If the map is unavailable, they inspect primary sources directly. They report concrete map problems in their handoffs without changing the map.
+#### Combination Skills
 
-The map uses short selection conditions to help readers choose the next source. It can point to feature and module entry points, verification procedures, and repository-specific tools when those pointers reduce search.
+**[`mvs-execute-work-unit`](skills/mvs-execute-work-unit/SKILL.md):**
+- Execute one Work Unit by coordinating implementation, verification, and review against its goal, constraints, deliverables, and completion criteria.
 
-Use `mvs-investigate-codebase` as an optional step when findings need to support a later decision or be shared with another task. Keep routine checks in the current task. The caller can use a separate context for the investigation.
-
-**Skill Boundaries:**
+#### Skill Boundaries
 
 - Each skill has a clearly defined set of responsibilities, along with specified required inputs and expected outputs.
 - The responsibilities of an individual skill remain the same, regardless of whether it is invoked directly by a human or triggered by an orchestrator-type skill.
 - Skills establish a contract—defining their purpose, constraints, and deliverables—while leaving the specific methods for investigation and execution to the agent’s discretion.
+- These `mvs-*` skills use `.marvis/codebase/README.md` as an entry point when they need repository context. They open relevant topics as needed and check important findings against primary sources. If the map is unavailable, they inspect primary sources directly. They report concrete map problems in their handoffs without changing the map.
 
 ## Workflow
 

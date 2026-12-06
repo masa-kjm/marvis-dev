@@ -30,6 +30,7 @@ For repository navigation, see the [Codebase Map](../.marvis/codebase/README.md)
 
 - Do not insert line breaks within paragraphs solely to align text.
 - Use "ASD-STE100 Simplified Technical English" for any documents or comments to be committed.
+- `plugins/*/README.md` should describe the objectives we wish to achieve with the skill (the aspects that are less likely to change) since the skill implementation itself may evolve alongside advancements in LLMs.
 
 ## Development
 
