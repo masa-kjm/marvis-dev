@@ -18,8 +18,10 @@ The `marvis-dev` plugin contains reusable skills for development work.
 - A "Discovery Index" is created and updated for repository-specific knowledge.
 - This reduces the amount of searching and reading that agents must perform to locate relevant context.
 - The responsibility for determining the appropriate context and verifying the information used for decision-making still rests with the consumer.
+- Do not establish fixed schemas, bloated checklists, or lists of mandatory topics.
 
 **[`mvs-investigate-codebase`](skills/mvs-investigate-codebase/SKILL.md):**
+- Ensure the reproducibility, substantiation, and accumulation of knowledge for investigations. Used not only through explicit invocation but also at appropriate times (via automatic activation).
 - Answer questions about the repository by providing evidence that others can verify and reuse, while referring to the codebase map.
 - If, during the course of the investigation, Identify a need to update the codebase map (for instance, to make it easier to locate reliable repository information for future work) I will report it.
 
@@ -71,13 +73,31 @@ flowchart TD
   Consumers -->|Discover| Map
 ```
 
+### Investigation Phase
+
+```mermaid
+flowchart TD
+  subgraph Investigation["Investigation Phase"]
+    Caller["Caller"]
+    InvestigateSkill["mvs-investigate-codebase"]
+    Sources[("Codebase Map / Primary sources")]
+  end
+  Mapping(["Map Codebase Phase"])
+
+  Caller -->|Investigation Request| InvestigateSkill
+  InvestigateSkill -->|Investigates| Sources
+  Sources -->|Repository facts| InvestigateSkill
+  InvestigateSkill -->|Findings with evidence| Caller
+  Caller -->|Map request| Mapping
+```
+
 ### Specification Definition Phase
 
 ```mermaid
 flowchart TD
   subgraph Definition["Specification Definition Phase"]
     Caller["Caller"]
-    Sources[("Repository sources")]
+    Sources[("Codebase Map / Primary sources")]
     SpecSkill["mvs-define-spec"]
     Ready{"Ready for planning?"}
   end
@@ -117,7 +137,7 @@ flowchart TD
   subgraph Execution["Execution Phase"]
     Caller["Caller"]
     ExecuteWU["mvs-execute-work-unit"]
-    Implement["Implement change"]
+    Implement["mvs-implement"]
     Verify["Verify result"]
     Review["mvs-review-change"]
     Decision{"Completion Criteria<br/>Satisfied?"}
@@ -145,5 +165,5 @@ flowchart TD
   - The Reviewer provides findings (supported by evidence), residual risks, and an assessment. They do not make the final determination regarding the completion of the work.
 - Orchestration and Completion
   - Each Orchestrator determines whether the scope under their oversight is complete, based on established completion criteria and supporting verification evidence.
-  - The completion of a "Work Unit" does not imply the completion of the entire "Task."
+  - The completion of a "Work Units" does not imply the completion of the entire "Task."
   - An assessment at the "Task" level is not merely an aggregation of "Work Unit" reviews; rather, it is a new, integrated assessment derived by evaluating the work against the original requirements and the task-level completion criteria.

@@ -1,7 +1,6 @@
 # Repository Overview
 
 This repository contains reusable components for development harnesses. It currently contains only the marvis-dev plugin, but its scope may expand.
-
 For repository navigation, see the [Codebase Map](../.marvis/codebase/README.md) if it exists.
 
 ## Design Principles
@@ -34,4 +33,4 @@ For repository navigation, see the [Codebase Map](../.marvis/codebase/README.md)
 
 ## Development
 
-- When making revisions, also update `plugins/marvis-dev/README.md` as necessary.
+- When modifying the `marvis-dev` plugin, first consult `plugins/marvis/dev/README.md`. Update it if necessary.
