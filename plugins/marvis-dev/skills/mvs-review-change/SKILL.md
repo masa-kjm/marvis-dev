@@ -7,6 +7,8 @@ description: Review implementation changes against requirements, specifications,
 
 Review a change against its requirements and constraints. Use a fresh assessment when this skill is assigned to a separate reviewer.
 
+Do not modify the reviewed implementation or its requirements as part of the review. Report findings without making corrections.
+
 ## Codebase Map
 
 When repository context is needed, read `.marvis/codebase/README.md` if it exists. Open relevant topics only as needed. Use the map to find sources, and verify important findings against source code, tests, configuration, or repository documentation. If the map is absent or unusable, investigate those sources directly. An absent map alone does not need a report.

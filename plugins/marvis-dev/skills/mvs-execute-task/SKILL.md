@@ -16,6 +16,7 @@ Do not update the map as part of this skill. If the map is unusable or an entry 
 ## Work Unit Loop
 
 - Select the next Work Unit based on dependencies and shared files. Delegate execution when a sub-agent provides a concrete benefit; otherwise use `mvs-execute-work-unit` directly.
+- Use the Work Unit as the default scope for delegation. When a portion can be implemented and verified independently, delegate that portion and keep responsibility for integration and Work Unit acceptance with the task executor.
 - Give an executor the Work Unit definition, applicable task context and constraints, and completion criteria. Let the executor inspect additional context as needed.
 - Evaluate the implementation, verification evidence, review findings, and unresolved issues. Resolve significant issues before accepting the unit.
 - Update the Work Plan with evidence and revise it when discoveries change the task or its Work Units.

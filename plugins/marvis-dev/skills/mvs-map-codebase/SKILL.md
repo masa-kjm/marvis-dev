@@ -37,7 +37,7 @@ Consider the following information when relevant:
 
 These categories are discovery guidance, not a mandatory schema.
 
-Record information when it materially reduces future repository investigation, especially when the information is distributed across multiple primary sources or not obvious from repository structure alone.
+Record information when it materially reduces future repository investigation, especially when the information is distributed across multiple primary sources or not obvious from repository structure alone. In short, the criterion is: "Can you select the next primary source to read more quickly than you could by relying on search alone?"
 
 When you receive investigation feedback, check the existing map and primary sources, then apply this criterion to decide whether to update the map.
 

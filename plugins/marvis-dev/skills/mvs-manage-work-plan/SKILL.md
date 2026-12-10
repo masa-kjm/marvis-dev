@@ -38,7 +38,7 @@ Each Work Unit should define:
 - Constraints
 - Deliverables
 - Completion Criteria
-- Dependencies, when applicable
+- Deliverables to be handed over and remaining conditions (including any significant dependencies)
 
 Inherit task-level context and constraints unless overrides or additional details are necessary.
 
