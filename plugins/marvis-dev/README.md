@@ -42,6 +42,10 @@ The `marvis-dev` plugin contains reusable skills for development work.
 **[`mvs-execute-work-unit`](skills/mvs-execute-work-unit/SKILL.md):**
 - Execute one Work Unit by coordinating implementation, verification, and review against its goal, constraints, deliverables, and completion criteria.
 
+**[`mvs-execute-task`](../plugins/marvis-dev/skills/mvs-execute-task/SKILL.md):**
+- Coordinate Work Units and take responsibility for the entire task.
+- Decide when, what, and which agent should execute a given task (or whether to execute it oneself).
+
 #### Skill Boundaries
 
 - Each skill has a clearly defined set of responsibilities, along with specified required inputs and expected outputs.
