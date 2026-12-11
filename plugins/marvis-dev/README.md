@@ -21,9 +21,8 @@ The `marvis-dev` plugin contains reusable skills for development work.
 - Do not establish fixed schemas, bloated checklists, or lists of mandatory topics.
 
 **[`mvs-investigate-codebase`](skills/mvs-investigate-codebase/SKILL.md):**
-- Ensure the reproducibility, substantiation, and accumulation of knowledge for investigations. Used not only through explicit invocation but also at appropriate times (via automatic activation).
-- Answer questions about the repository by providing evidence that others can verify and reuse, while referring to the codebase map.
-- If, during the course of the investigation, Identify a need to update the codebase map (for instance, to make it easier to locate reliable repository information for future work) I will report it.
+- Answer repository questions with evidence that others can verify and reuse.
+- Report proposed improvements to the Codebase Map when they can help future investigations.
 
 **[`mvs-define-spec`](skills/mvs-define-spec/SKILL.md):**
 - Help clarify user intent, evaluate requirements and design decisions against the repository, and define specifications suitable for subsequent planning and verification.
@@ -42,7 +41,7 @@ The `marvis-dev` plugin contains reusable skills for development work.
 **[`mvs-execute-work-unit`](skills/mvs-execute-work-unit/SKILL.md):**
 - Execute one Work Unit by coordinating implementation, verification, and review against its goal, constraints, deliverables, and completion criteria.
 
-**[`mvs-execute-task`](../plugins/marvis-dev/skills/mvs-execute-task/SKILL.md):**
+**[`mvs-execute-task`](skills/mvs-execute-task/SKILL.md):**
 - Coordinate Work Units and take responsibility for the entire task.
 - Decide when, what, and which agent should execute a given task (or whether to execute it oneself).
 
@@ -51,123 +50,115 @@ The `marvis-dev` plugin contains reusable skills for development work.
 - Each skill has a clearly defined set of responsibilities, along with specified required inputs and expected outputs.
 - The responsibilities of an individual skill remain the same, regardless of whether it is invoked directly by a human or triggered by an orchestrator-type skill.
 - Skills establish a contract—defining their purpose, constraints, and deliverables—while leaving the specific methods for investigation and execution to the agent’s discretion.
-- These `mvs-*` skills use `.marvis/codebase/README.md` as an entry point when they need repository context. They open relevant topics as needed and check important findings against primary sources. If the map is unavailable, they inspect primary sources directly. They report concrete map problems in their handoffs without changing the map.
+- When you need repository context, start at `.marvis/codebase/README.md` if it is available. Open relevant topics and verify important findings against primary sources. If the map is unavailable or unusable, use primary sources directly. Report map problems that affect the work to the caller. Use `mvs-map-codebase` to assess and make map updates.
 
 ## Workflow
 
-These diagrams show how agents can use the skills and their output. Subgraphs mark phases. Rounded nodes refer to other phases. Cylinders show stored repository content. Diamonds show decisions. Rectangles show callers, skills, and actions. Arrows show information transfer or the next action, as stated by their labels. An arrow does not start a skill automatically.
+Use the linked skill for its instructions and the diagrams to identify handoffs and decisions. An arrow shows a handoff or a next action. The caller or executor decides when to use a skill.
 
 ### Map Codebase Phase
 
-```mermaid
-flowchart TD
-  subgraph Mapping["Map Codebase Phase"]
-    Caller["Caller"]
-    Sources[("Primary sources")]
-    MapSkill["mvs-map-codebase"]
-    Map[("Codebase Map<br/>Discovery Index")]
-  end
-  Consumers(["Other Phases"])
-
-  Caller -->|Map request| MapSkill
-  MapSkill -->|Investigates| Sources
-  Sources -->|Repository facts| MapSkill
-  MapSkill -->|Build / Update| Map
-  Map -->|Navigation pointers| Consumers
-  Consumers -->|Discover| Map
-```
+Use [`mvs-map-codebase`](skills/mvs-map-codebase/SKILL.md) to maintain the Codebase Map from primary sources. The map helps other skills find which source to read next. Each consumer checks the facts it uses against those sources.
 
 ### Investigation Phase
 
-```mermaid
-flowchart TD
-  subgraph Investigation["Investigation Phase"]
-    Caller["Caller"]
-    InvestigateSkill["mvs-investigate-codebase"]
-    Sources[("Codebase Map / Primary sources")]
-  end
-  Mapping(["Map Codebase Phase"])
-
-  Caller -->|Investigation Request| InvestigateSkill
-  InvestigateSkill -->|Investigates| Sources
-  Sources -->|Repository facts| InvestigateSkill
-  InvestigateSkill -->|Findings with evidence| Caller
-  Caller -->|Map request| Mapping
-```
+Use [`mvs-investigate-codebase`](skills/mvs-investigate-codebase/SKILL.md) for a separate repository question when the caller needs the findings for a decision or for another task. Use the Codebase Map to find primary sources. Check the findings in those sources and cite the evidence in the report. If a map entry could save future search effort, give the caller the proposed entry and its sources. The caller can ask `mvs-map-codebase` to assess the proposal.
 
 ### Specification Definition Phase
 
+Use [`mvs-define-spec`](skills/mvs-define-spec/SKILL.md) when the user requests specification or requirements work as a distinct task.
+
 ```mermaid
 flowchart TD
-  subgraph Definition["Specification Definition Phase"]
-    Caller["Caller"]
-    Sources[("Codebase Map / Primary sources")]
-    SpecSkill["mvs-define-spec"]
-    Ready{"Ready for planning?"}
-  end
-  Planning(["Planning Phase"])
-
-  Caller -->|Specification request| SpecSkill
-  Sources -->|Relevant facts| SpecSkill
-  SpecSkill -->|Draft and open decisions| Caller
-  Caller -->|Decisions or corrections| SpecSkill
-  SpecSkill -->|Validated specification| Ready
-  Ready -->|No: decisions needed| Caller
-  Ready -->|Yes: specification| Planning
+  Caller["Caller"]
+  SpecSkill["Define and validate the specification"]
+  Ready{"Ready for planning?"}
+  Handoff["Give the caller the specification"]
+  Caller -->|Request or decisions| SpecSkill
+  SpecSkill --> Ready
+  Ready -->|Blocking decisions and who must make them| Caller
+  Ready -->|Yes| Handoff
 ```
 
 ### Planning Phase
 
+Use [`mvs-manage-work-plan`](skills/mvs-manage-work-plan/SKILL.md) to prepare and validate the Work Plan. During execution, revise and revalidate the plan when findings change its requirements, assumptions, or Work Units.
+
 ```mermaid
 flowchart TD
-  subgraph Planning["Planning Phase"]
-    Caller["Caller"]
-    PlanSkill["mvs-manage-work-plan"]
-  end
-  Execution(["Execution Phase"])
+  Caller["Caller"]
+  PlanSkill["Prepare or revise and validate the Work Plan"]
+  Execution(["Task Execution Phase"])
 
-  Caller -->|Specification| PlanSkill
-  PlanSkill -->|Work Plan| Caller
-  Planning -->|Work Plan| Execution
-  Execution -->|Plan revision required| Planning
+  Caller -->|Task requirements and context| PlanSkill
+  PlanSkill -->|Validated Work Plan| Caller
+  Caller -->|Work Plan| Execution
+  Execution -->|Findings that require a plan revision| PlanSkill
 ```
 
-### Execution Phase
+### Task Execution Phase
 
-Execute by unit
+Use [`mvs-execute-task`](skills/mvs-execute-task/SKILL.md) to execute the Work Plan. If the plan has no Work Units, execute the task as one unit.
 
 ```mermaid
 flowchart TD
-  subgraph Execution["Execution Phase"]
-    Caller["Caller"]
-    ExecuteWU["mvs-execute-work-unit"]
-    Implement["mvs-implement"]
-    Verify["Verify result"]
-    Review["mvs-review-change"]
-    Decision{"Completion Criteria<br/>Satisfied?"}
-    Update["Update Work Plan"]
-    Report["Report results"]
-  end
+  Caller["Caller"]
+  Executor["Task executor"]
+  Next{"Can another Work Unit proceed?"}
+  WorkUnit(["Work Unit Execution Phase"])
+  Accept{"Does the task executor accept the Work Unit?"}
+  Record["Record the Work Unit result and evidence in the Work Plan"]
+  Verify["Verify the integrated result against task criteria"]
+  Decide{"Does the task executor confirm completion?"}
+  Fix["Fix task-level gaps"]
+  Report["Record task evidence and unmet criteria in the Work Plan"]
 
-  Caller -->|"Work Plan (by unit)"| ExecuteWU
-  ExecuteWU -->|Implementation task| Implement
-  Implement -->|Changed code| ExecuteWU
-  ExecuteWU -->|Verification task| Verify
+  Caller -->|Work Plan| Executor
+  Executor --> Next
+  Next -->|Select a unit based on dependencies| WorkUnit
+  WorkUnit -->|Result with evidence and unresolved issues| Accept
+  Accept -->|Accepted| Record
+  Accept -->|Corrections required and feasible| WorkUnit
+  Accept -->|Unmet criteria cannot be resolved now| Record
+  Record --> Next
+  Next -->|No| Verify
+  Verify --> Decide
+  Decide -->|Complete| Report
+  Decide -->|Task gaps can be fixed| Fix
+  Fix --> Verify
+  Decide -->|Incomplete| Report
+  Report -->|Task result and verification evidence| Caller
+```
+
+- The task executor decides whether to delegate implementation and review separately. Continue work that can proceed while a Work Unit is blocked.
+- Verify the integrated result against the original request, applicable specifications, and all task-level completion criteria. Use [`mvs-review-change`](skills/mvs-review-change/SKILL.md) for an independent task review when it provides a concrete benefit.
+- Commit accepted Work Units and task-level fixes as needed within the scope of the authorization.
+
+### Work Unit Execution Phase
+
+Use [`mvs-execute-work-unit`](skills/mvs-execute-work-unit/SKILL.md) to carry out a Work Unit and report its result to the task executor.
+
+```mermaid
+flowchart TD
+  TaskExecutor["Task executor"]
+  Implement["Implement and run initial checks"]
+  Verify["Verify the Work Unit against its criteria"]
+  Review["Review the change"]
+  Decision{"Does the Work Unit executor confirm completion?"}
+  Record["Record progress in the Work Plan"]
+  Report["Prepare the Work Unit report"]
+
+  TaskExecutor -->|Work Unit definition with task context and constraints| Implement
+  Implement -->|Changes with initial checks and gaps| Verify
   Verify -->|Change and verification results| Review
-  Review -->|Findings and risks| Decision
-
-  Decision -->|No: fix required| ExecuteWU
-  Decision -->|Yes: record progress| Update
-  Update -->|Updated plan| Report
-  Report -->|Work Unit results| Caller
+  Review -->|Findings and remaining risks| Decision
+  Decision -->|Complete| Record
+  Decision -->|Corrections required and feasible| Implement
+  Decision -->|Incomplete| Record
+  Record --> Report
+  Report -->|Work Unit report| TaskExecutor
 ```
 
-- The executor can use `mvs-implement` for implementation and initial verification, either directly or through a delegate. Review uses `mvs-review-change` whether the executor performs or delegates it.
-- Review
-  - The Caller defines the purpose, scope, and necessary context for the review.
-  - The Reviewer determines the review perspectives and investigative methods based on the purpose and associated risks.
-  - The Reviewer provides findings (supported by evidence), residual risks, and an assessment. They do not make the final determination regarding the completion of the work.
-- Orchestration and Completion
-  - Each Orchestrator determines whether the scope under their oversight is complete, based on established completion criteria and supporting verification evidence.
-  - The completion of a "Work Units" does not imply the completion of the entire "Task."
-  - An assessment at the "Task" level is not merely an aggregation of "Work Unit" reviews; rather, it is a new, integrated assessment derived by evaluating the work against the original requirements and the task-level completion criteria.
+- The Work Unit executor can use [`mvs-implement`](skills/mvs-implement/SKILL.md) for implementation and initial checks. Use [`mvs-review-change`](skills/mvs-review-change/SKILL.md) for review. The executor can perform or delegate each activity.
+- The Work Unit executor gives the reviewer the purpose, scope, criteria, and relevant evidence. The reviewer chooses what to inspect and returns findings, remaining risks, and an assessment. The Work Unit executor evaluates the findings and decides whether the unit meets its criteria. The task executor uses the report to decide whether to accept the unit and verifies the integrated result separately.
+- Include the changed files, verification evidence, review findings, and unmet criteria in the Work Unit report.

@@ -25,6 +25,8 @@ Define the following for the overall task:
 
 Use specifications, repository exploration, and other available sources to identify relevant context.
 
+Consider [`mvs-investigate-codebase`](../mvs-investigate-codebase/SKILL.md) when a separate investigation could resolve a repository question that affects Work Unit scope, dependencies, or completion criteria. Check routine questions about file locations or known requirements directly.
+
 Keep context concise. Include essential findings and pointers to authoritative sources rather than duplicating extensive documentation.
 
 ## Work Units
